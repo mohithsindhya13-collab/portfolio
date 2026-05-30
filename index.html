@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M. Sindhia | Cyber-System | ACSCE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Share+Tech+Mono&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --neon-cyan: #00f0ff;
+            --neon-magenta: #ff003c;
+            --neon-yellow: #fcee0a;
+            --dark-void: #050a10;
+            --card-bg: rgba(5, 10, 16, 0.85);
+            --border-glow: 0 0 15px rgba(0, 240, 255, 0.6);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: crosshair;
+        }
+
+        body {
+            background-color: var(--dark-void);
+            /* CYBERPUNK BACKGROUND IMAGE */
+            background-image: 
+                linear-gradient(rgba(5, 10, 16, 0.8), rgba(5, 10, 16, 0.8)),
+                url('https://images.unsplash.com/photo-1515879218367-8466d910aaa4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+            color: white;
+            font-family: 'Rajdhani', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.4;
+        }
+
+        /* Glitch Scanline Effect */
+        body::before {
+            content: " ";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%), 
+                        linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+            background-size: 100% 3px, 3px 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border-bottom: 3px solid var(--neon-cyan);
+            background: rgba(5, 10, 16, 0.4);
+        }
+
+        .glitch-text {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 5.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--neon-cyan);
+            text-shadow: 4px 4px var(--neon-magenta);
+            position: relative;
+            letter-spacing: 5px;
+        }
+
+        .glitch-text::after {
+            content: 'MOHITH SINDHIA';
+            position: absolute;
+            left: 2px;
+            text-shadow: -2px 0 red;
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim 5s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch-anim {
+            0% { clip: rect(10px, 9999px, 20px, 0); }
+            20% { clip: rect(40px, 9999px, 50px, 0); }
+            100% { clip: rect(80px, 9999px, 90px, 0); }
+        }
+
+        .subtitle {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1.4rem;
+            color: var(--neon-yellow);
+            letter-spacing: 8px;
+            margin-top: 15px;
+            text-shadow: 0 0 10px var(--neon-yellow);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+
+        .cyber-section {
+            margin-bottom: 80px;
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.2rem;
+            border-left: 8px solid var(--neon-magenta);
+            padding-left: 20px;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            color: var(--neon-cyan);
+            background: linear-gradient(90deg, rgba(255, 0, 60, 0.2), transparent);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .cyber-card {
+            background: var(--card-bg);
+            border: 1px solid var(--neon-cyan);
+            padding: 30px;
+            position: relative;
+            clip-path: polygon(0 0, 100% 0, 100% calc(100% - 30px), calc(100% - 30px) 100%, 0 100%);
+            transition: all 0.4s ease-in-out;
+            backdrop-filter: blur(5px);
+        }
+
+        .cyber-card:hover {
+            box-shadow: var(--border-glow);
+            transform: translateY(-5px);
+            border-color: var(--neon-magenta);
+        }
+
+        .cyber-card h3 {
+            color: var(--neon-yellow);
+            margin-bottom: 15px;
+            font-family: 'Orbitron';
+            font-size: 1.2rem;
+        }
+
+        .skill-tag {
+            display: inline-block;
+            background: rgba(0, 240, 255, 0.1);
+            border: 1px solid var(--neon-cyan);
+            color: var(--neon-cyan);
+            padding: 5px 12px;
+            margin: 5px;
+            font-size: 0.85rem;
+            font-family: 'Share Tech Mono';
+        }
+
+        /* Location Card Special Styling */
+        .location-box {
+            background: rgba(255, 0, 60, 0.1);
+            border: 1px solid var(--neon-magenta);
+            padding: 20px;
+            margin-top: 20px;
+            font-family: 'Share Tech Mono';
+        }
+
+        .terminal {
+            background: rgba(0, 0, 0, 0.9);
+            border: 1px solid var(--neon-cyan);
+            padding: 25px;
+            font-family: 'Share Tech Mono', monospace;
+            color: #0f0;
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.2);
+        }
+
+        .status-fill {
+            background: var(--neon-cyan);
+            height: 100%;
+            box-shadow: 0 0 10px var(--neon-cyan);
+        }
+
+        .progress-bar {
+            background: #1a1a1a;
+            height: 8px;
+            width: 100%;
+            margin: 10px 0 20px 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 60px;
+            background: rgba(0,0,0,0.8);
+            border-top: 2px solid var(--neon-magenta);
+        }
+
+        .socials a {
+            color: white;
+            font-size: 1.8rem;
+            margin: 0 20px;
+            transition: 0.3s;
+        }
+
+        .socials a:hover {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 15px var(--neon-cyan);
+        }
+
+        @media (max-width: 768px) {
+            .glitch-text { font-size: 3rem; }
+            .subtitle { font-size: 1rem; letter-spacing: 3px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="glitch-text">Mohith Sindhia</div>
+        <div class="subtitle">CSE ENGINEER // SYSTEM PROTOCOL v2.0</div>
+        <div class="location-box">
+            <i class="fas fa-map-marker-alt"></i> LOC: Kambipura, Mysore Road, Bengaluru-74
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <!-- IDENTITY DATA -->
+        <section class="cyber-section">
+            <h2 class="section-title">01. Identity_Matrix</h2>
+            <div class="grid">
+                <div class="cyber-card">
+                    <h3>Academic_Core</h3>
+                    <p>Current Level: <strong>Undergraduate (B.E.)</strong></p>
+                    <p>Node: <strong>Computer Science Engineering</strong></p>
+                    <p>Facility: <strong>ACS College of Engineering (ACSCE)</strong></p>
+                    <p>Affiliation: VTU, Belagavi</p>
+                </div>
+                <div class="cyber-card">
+                    <h3>Geo_Coordinates</h3>
+                    <p><strong>#207, Kambipura</strong></p>
+                    <p>Mysore Road, Bengaluru</p>
+                    <p>Karnataka, India [560074]</p>
+                    <p>Sector: Kambipura Industrial/Academic Zone</p>
+                </div>
+                <div class="cyber-card">
+                    <h3>System_Mission</h3>
+                    <p>Developing scalable software architectures and secure neural networks. Focused on pushing the boundaries of CSE through rigorous technical application at ACSCE.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS DATA -->
+        <section class="cyber-section">
+            <h2 class="section-title">02. Technical_Payload</h2>
+            <div class="grid">
+                <div class="cyber-card">
+                    <h3>Programming_Strings</h3>
+                    <div class="progress-bar"><div class="status-fill" style="width: 90%;"></div></div>
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">Java</span>
+                    <span class="skill-tag">C++</span>
+                    <span class="skill-tag">JavaScript</span>
+                </div>
+                <div class="cyber-card">
+                    <h3>Data_Sectors</h3>
+                    <div class="progress-bar"><div class="status-fill" style="width: 80%;"></div></div>
+                    <span class="skill-tag">MySQL</span>
+                    <span class="skill-tag">MongoDB</span>
+                    <span class="skill-tag">Firebase</span>
+                </div>
+                <div class="cyber-card">
+                    <h3>Interface_Construction</h3>
+                    <div class="progress-bar"><div class="status-fill" style="width: 85%;"></div></div>
+                    <span class="skill-tag">React.js</span>
+                    <span class="skill-tag">Tailwind</span>
+                    <span class="skill-tag">Node.js</span>
+                    <span class="skill-tag">HTML5/CSS3</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ACSCE SPECIFIC INFO -->
+        <section class="cyber-section">
+            <h2 class="section-title">03. Institutional_Log</h2>
+            <div class="cyber-card" style="width: 100%;">
+                <h3>ACS College of Engineering - Internal Database</h3>
+                <ul style="list-style: none; font-family: 'Share Tech Mono'; line-height: 2;">
+                    <li>> DEPT: Department of Computer Science & Engineering</li>
+                    <li>> ACCREDITATION: NAAC 'A' Grade & NBA Accredited</li>
+                    <li>> TRAINING: Specialized workshops in Cyber Security and IoT</li>
+                    <li>> CAMPUS_LOC: #207, Kambipura, Mysore Road, Bengaluru-560074</li>
+                    <li>> ENGAGEMENT: Active Participant in College Symposiums (Nirvana/Dynamate)</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section class="cyber-section">
+            <h2 class="section-title">04. Execution_Files</h2>
+            <div class="grid">
+                <div class="cyber-card">
+                    <h3>Project_01: Neural_Attendance</h3>
+                    <p>Automated facial recognition login for ACSCE campus protocols using OpenCV and Python.</p>
+                    <span class="skill-tag">AI/ML</span>
+                </div>
+                <div class="cyber-card">
+                    <h3>Project_02: Crypto_Vault</h3>
+                    <p>Secure backend data management system with AES-256 encryption layers for sensitive credentials.</p>
+                    <span class="skill-tag">Cyber_Security</span>
+                </div>
+                <div class="cyber-card">
+                    <h3>Project_03: Campus_Navigator</h3>
+                    <p>Full-stack web application providing real-time data on campus events and resource availability.</p>
+                    <span class="skill-tag">FullStack</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT TERMINAL -->
+        <section class="cyber-section">
+            <h2 class="section-title">05. Comm_Channel</h2>
+            <div class="terminal">
+                <div>[SYSTEM] Initiating encrypted handshake...</div>
+                <div>[SYSTEM] Target: Mohith Sindhia (ACSCE_CSE)</div>
+                <div style="margin: 15px 0; color: var(--neon-yellow);">
+                    > EMAIL: <a href="mailto:mohith.sindhia@acsce.edu.in" style="color: var(--neon-cyan);">mohith.sindhia@acsce.edu.in</a><br>
+                    > LINKEDIN: <span style="color: var(--neon-cyan);">linkedin.com/in/mohithsindhia</span><br>
+                    > GITHUB: <span style="color: var(--neon-cyan);">github.com/mohithsindhia</span><br>
+                    > ADDRESS: #207, Kambipura, Mysore Road, Bengaluru-74
+                </div>
+                <div><span style="color: var(--neon-magenta); font-weight: bold;">root@mohith_sindhia:~#</span> <span style="animation: blink 1s infinite;">_</span></div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <div class="socials">
+            <a href="#"><i class="fab fa-github"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+        <p style="margin-top: 25px; letter-spacing: 2px;">DESIGNED BY M. SINDHIA | ACSCE_001 | 2024</p>
+    </footer>
+
+    <style>
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+    </style>
+
+</body>
+</html>
