@@ -3,350 +3,674 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>M. Sindhia | Cyber-System | ACSCE</title>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Share+Tech+Mono&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <title>Mohith Sindhia | Portfolio</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- FontAwesome for clean icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
     <style>
         :root {
-            --neon-cyan: #00f0ff;
-            --neon-magenta: #ff003c;
-            --neon-yellow: #fcee0a;
-            --dark-void: #050a10;
-            --card-bg: rgba(5, 10, 16, 0.85);
-            --border-glow: 0 0 15px rgba(0, 240, 255, 0.6);
+            --bg-dark: #090b0f;
+            --text-main: #f3f4f6;
+            --text-muted: #8e95a2;
+            --accent: #6366f1;
+            --accent-glow: rgba(99, 102, 241, 0.15);
+            --border-color: rgba(255, 255, 255, 0.07);
+            --font-sans: 'Plus Jakarta Sans', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            cursor: crosshair;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
-            background-color: var(--dark-void);
-            /* CYBERPUNK BACKGROUND IMAGE */
-            background-image: 
-                linear-gradient(rgba(5, 10, 16, 0.8), rgba(5, 10, 16, 0.8)),
-                url('https://images.unsplash.com/photo-1515879218367-8466d910aaa4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
-            background-attachment: fixed;
-            background-size: cover;
-            background-position: center;
-            color: white;
-            font-family: 'Rajdhani', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: var(--font-sans);
             overflow-x: hidden;
-            line-height: 1.4;
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
         }
 
-        /* Glitch Scanline Effect */
-        body::before {
-            content: " ";
+        /* Subtle Ambient Blurs */
+        .ambient-glow {
             position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%), 
-                        linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
-            background-size: 100% 3px, 3px 100%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.04) 0%, rgba(139, 92, 246, 0.02) 50%, transparent 100%);
+            top: -200px;
+            left: -200px;
+            z-index: -1;
             pointer-events: none;
-            z-index: 9999;
+            filter: blur(80px);
         }
 
-        header {
+        /* Main Split Layout Grid */
+        .layout-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 48px;
+            gap: 64px;
+        }
+
+        /* Left Side Panel (Sticky) */
+        left-panel {
+            position: sticky;
+            top: 0;
             height: 100vh;
             display: flex;
             flex-direction: column;
-            justify-content: center;
+            justify-content: space-between;
+            padding: 96px 0;
+        }
+
+        .identity h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            line-height: 1.1;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #ffffff 30%, #c7d2fe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .identity h2 {
+            font-size: 1.15rem;
+            font-weight: 500;
+            color: var(--text-main);
+            margin-bottom: 24px;
+        }
+
+        .identity p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            max-width: 340px;
+        }
+
+        /* Minimal Navigation Links */
+        .nav-menu {
+            list-style: none;
+            margin-top: 48px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .nav-item a {
+            display: flex;
             align-items: center;
-            text-align: center;
-            border-bottom: 3px solid var(--neon-cyan);
-            background: rgba(5, 10, 16, 0.4);
-        }
-
-        .glitch-text {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 5.5rem;
-            font-weight: 700;
+            gap: 16px;
+            text-decoration: none;
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
             text-transform: uppercase;
-            color: var(--neon-cyan);
-            text-shadow: 4px 4px var(--neon-magenta);
-            position: relative;
-            letter-spacing: 5px;
+            letter-spacing: 0.1em;
+            transition: all 0.3s ease;
         }
 
-        .glitch-text::after {
-            content: 'MOHITH SINDHIA';
-            position: absolute;
-            left: 2px;
-            text-shadow: -2px 0 red;
-            clip: rect(44px, 450px, 56px, 0);
-            animation: glitch-anim 5s infinite linear alternate-reverse;
+        .nav-indicator {
+            width: 24px;
+            height: 1px;
+            background-color: var(--text-muted);
+            transition: all 0.3s ease;
         }
 
-        @keyframes glitch-anim {
-            0% { clip: rect(10px, 9999px, 20px, 0); }
-            20% { clip: rect(40px, 9999px, 50px, 0); }
-            100% { clip: rect(80px, 9999px, 90px, 0); }
+        .nav-item.active a, .nav-item a:hover {
+            color: var(--text-main);
         }
 
-        .subtitle {
-            font-family: 'Share Tech Mono', monospace;
-            font-size: 1.4rem;
-            color: var(--neon-yellow);
-            letter-spacing: 8px;
-            margin-top: 15px;
-            text-shadow: 0 0 10px var(--neon-yellow);
+        .nav-item.active .nav-indicator, .nav-item a:hover .nav-indicator {
+            width: 48px;
+            background-color: var(--accent);
         }
 
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 80px 20px;
-        }
-
-        .cyber-section {
-            margin-bottom: 80px;
-        }
-
-        .section-title {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 2.2rem;
-            border-left: 8px solid var(--neon-magenta);
-            padding-left: 20px;
-            margin-bottom: 40px;
-            text-transform: uppercase;
-            color: var(--neon-cyan);
-            background: linear-gradient(90deg, rgba(255, 0, 60, 0.2), transparent);
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 30px;
-        }
-
-        .cyber-card {
-            background: var(--card-bg);
-            border: 1px solid var(--neon-cyan);
-            padding: 30px;
-            position: relative;
-            clip-path: polygon(0 0, 100% 0, 100% calc(100% - 30px), calc(100% - 30px) 100%, 0 100%);
-            transition: all 0.4s ease-in-out;
-            backdrop-filter: blur(5px);
-        }
-
-        .cyber-card:hover {
-            box-shadow: var(--border-glow);
-            transform: translateY(-5px);
-            border-color: var(--neon-magenta);
-        }
-
-        .cyber-card h3 {
-            color: var(--neon-yellow);
-            margin-bottom: 15px;
-            font-family: 'Orbitron';
-            font-size: 1.2rem;
-        }
-
-        .skill-tag {
-            display: inline-block;
-            background: rgba(0, 240, 255, 0.1);
-            border: 1px solid var(--neon-cyan);
-            color: var(--neon-cyan);
-            padding: 5px 12px;
-            margin: 5px;
-            font-size: 0.85rem;
-            font-family: 'Share Tech Mono';
-        }
-
-        /* Location Card Special Styling */
-        .location-box {
-            background: rgba(255, 0, 60, 0.1);
-            border: 1px solid var(--neon-magenta);
-            padding: 20px;
-            margin-top: 20px;
-            font-family: 'Share Tech Mono';
-        }
-
-        .terminal {
-            background: rgba(0, 0, 0, 0.9);
-            border: 1px solid var(--neon-cyan);
-            padding: 25px;
-            font-family: 'Share Tech Mono', monospace;
-            color: #0f0;
-            box-shadow: 0 0 20px rgba(0, 255, 0, 0.2);
-        }
-
-        .status-fill {
-            background: var(--neon-cyan);
-            height: 100%;
-            box-shadow: 0 0 10px var(--neon-cyan);
-        }
-
-        .progress-bar {
-            background: #1a1a1a;
-            height: 8px;
-            width: 100%;
-            margin: 10px 0 20px 0;
-        }
-
-        footer {
-            text-align: center;
-            padding: 60px;
-            background: rgba(0,0,0,0.8);
-            border-top: 2px solid var(--neon-magenta);
+        /* Left Panel Footer Socials */
+        .socials {
+            display: flex;
+            gap: 24px;
         }
 
         .socials a {
-            color: white;
-            font-size: 1.8rem;
-            margin: 0 20px;
-            transition: 0.3s;
+            color: var(--text-muted);
+            font-size: 1.25rem;
+            transition: all 0.3s ease;
         }
 
         .socials a:hover {
-            color: var(--neon-cyan);
-            text-shadow: 0 0 15px var(--neon-cyan);
+            color: var(--text-main);
+            transform: translateY(-2px);
         }
 
-        @media (max-width: 768px) {
-            .glitch-text { font-size: 3rem; }
-            .subtitle { font-size: 1rem; letter-spacing: 3px; }
+        /* Right Side Content Panel (Scrolls) */
+        right-panel {
+            padding: 96px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 128px;
+        }
+
+        .section-header {
+            display: none; /* Screen-reader / structural header, hidden since layout is clean */
+        }
+
+        .section-title {
+            font-size: 0.85rem;
+            font-family: var(--font-mono);
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--accent);
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title::after {
+            content: "";
+            height: 1px;
+            background-color: rgba(99, 102, 241, 0.2);
+            flex-grow: 1;
+        }
+
+        /* About Section */
+        .about-text {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+        }
+
+        .about-text p strong {
+            color: var(--text-main);
+            font-weight: 500;
+        }
+
+        /* Timeline / Experience Section */
+        .timeline {
+            position: relative;
+            padding-left: 24px;
+            border-left: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 40px;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -29px;
+            top: 8px;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background-color: var(--accent);
+            border: 2px solid var(--bg-dark);
+            box-shadow: 0 0 8px var(--accent);
+        }
+
+        .timeline-date {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .timeline-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        .timeline-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        /* Skills/Technical Focus Section */
+        .skills-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        .skills-group {
+            display: grid;
+            grid-template-columns: 1fr 2.5fr;
+            gap: 16px;
+            align-items: baseline;
+        }
+
+        .skills-category {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--text-main);
+            font-weight: 500;
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-tag {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            padding: 4px 12px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .skill-tag:hover {
+            color: var(--accent);
+            border-color: var(--accent);
+            background: rgba(99, 102, 241, 0.03);
+        }
+
+        /* Editorial Projects List */
+        .projects-list {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+
+        .project-row {
+            padding: 24px;
+            border-radius: 12px;
+            border: 1px solid transparent;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .project-row:hover {
+            background: rgba(255, 255, 255, 0.015);
+            border-color: var(--border-color);
+            transform: translateY(-2px);
+        }
+
+        .project-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 8px;
+        }
+
+        .project-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-main);
+            letter-spacing: -0.01em;
+        }
+
+        .project-category {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--accent);
+            letter-spacing: 0.05em;
+        }
+
+        .project-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .project-tech-tag {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .project-tech-tag::after {
+            content: "·";
+            margin-left: 8px;
+            color: rgba(255,255,255,0.15);
+        }
+
+        .project-tech-tag:last-child::after {
+            content: "";
+        }
+
+        /* Contact Section */
+        .contact-content {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .contact-text {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            max-width: 480px;
+        }
+
+        .contact-cta-link {
+            font-size: 2.2rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: var(--text-main);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 16px;
+            transition: all 0.3s ease;
+            width: fit-content;
+        }
+
+        .contact-cta-link span {
+            transition: transform 0.3s ease;
+        }
+
+        .contact-cta-link:hover {
+            color: var(--accent);
+        }
+
+        .contact-cta-link:hover span {
+            transform: translateX(8px);
+        }
+
+        .contact-methods {
+            list-style: none;
+            margin-top: 16px;
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .contact-methods li {
+            color: var(--text-muted);
+        }
+
+        .contact-methods a {
+            color: var(--text-main);
+            text-decoration: none;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .contact-methods a:hover {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 992px) {
+            .layout-grid {
+                grid-template-columns: 1fr;
+                padding: 0 32px;
+                gap: 0;
+            }
+
+            left-panel {
+                position: relative;
+                height: auto;
+                padding: 64px 0 32px 0;
+                justify-content: flex-start;
+            }
+
+            .nav-menu {
+                display: none; /* Hide side navigation links on mobile */
+            }
+
+            right-panel {
+                padding: 32px 0 64px 0;
+                gap: 96px;
+            }
+
+            .section-header {
+                display: block;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .layout-grid {
+                padding: 0 24px;
+            }
+
+            .identity h1 {
+                font-size: 2.5rem;
+            }
+
+            .contact-cta-link {
+                font-size: 1.8rem;
+            }
         }
     </style>
 </head>
 <body>
 
-    <header>
-        <div class="glitch-text">Mohith Sindhia</div>
-        <div class="subtitle">CSE ENGINEER // SYSTEM PROTOCOL v2.0</div>
-        <div class="location-box">
-            <i class="fas fa-map-marker-alt"></i> LOC: Kambipura, Mysore Road, Bengaluru-74
-        </div>
-    </header>
+    <!-- Background Glow -->
+    <div class="ambient-glow"></div>
 
-    <div class="container">
-        
-        <!-- IDENTITY DATA -->
-        <section class="cyber-section">
-            <h2 class="section-title">01. Identity_Matrix</h2>
-            <div class="grid">
-                <div class="cyber-card">
-                    <h3>Academic_Core</h3>
-                    <p>Current Level: <strong>Undergraduate (B.E.)</strong></p>
-                    <p>Node: <strong>Computer Science Engineering</strong></p>
-                    <p>Facility: <strong>ACS College of Engineering (ACSCE)</strong></p>
-                    <p>Affiliation: VTU, Belagavi</p>
-                </div>
-                <div class="cyber-card">
-                    <h3>Geo_Coordinates</h3>
-                    <p><strong>#207, Kambipura</strong></p>
-                    <p>Mysore Road, Bengaluru</p>
-                    <p>Karnataka, India [560074]</p>
-                    <p>Sector: Kambipura Industrial/Academic Zone</p>
-                </div>
-                <div class="cyber-card">
-                    <h3>System_Mission</h3>
-                    <p>Developing scalable software architectures and secure neural networks. Focused on pushing the boundaries of CSE through rigorous technical application at ACSCE.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- SKILLS DATA -->
-        <section class="cyber-section">
-            <h2 class="section-title">02. Technical_Payload</h2>
-            <div class="grid">
-                <div class="cyber-card">
-                    <h3>Programming_Strings</h3>
-                    <div class="progress-bar"><div class="status-fill" style="width: 90%;"></div></div>
-                    <span class="skill-tag">Python</span>
-                    <span class="skill-tag">Java</span>
-                    <span class="skill-tag">C++</span>
-                    <span class="skill-tag">JavaScript</span>
-                </div>
-                <div class="cyber-card">
-                    <h3>Data_Sectors</h3>
-                    <div class="progress-bar"><div class="status-fill" style="width: 80%;"></div></div>
-                    <span class="skill-tag">MySQL</span>
-                    <span class="skill-tag">MongoDB</span>
-                    <span class="skill-tag">Firebase</span>
-                </div>
-                <div class="cyber-card">
-                    <h3>Interface_Construction</h3>
-                    <div class="progress-bar"><div class="status-fill" style="width: 85%;"></div></div>
-                    <span class="skill-tag">React.js</span>
-                    <span class="skill-tag">Tailwind</span>
-                    <span class="skill-tag">Node.js</span>
-                    <span class="skill-tag">HTML5/CSS3</span>
-                </div>
-            </div>
-        </section>
-
-        <!-- ACSCE SPECIFIC INFO -->
-        <section class="cyber-section">
-            <h2 class="section-title">03. Institutional_Log</h2>
-            <div class="cyber-card" style="width: 100%;">
-                <h3>ACS College of Engineering - Internal Database</h3>
-                <ul style="list-style: none; font-family: 'Share Tech Mono'; line-height: 2;">
-                    <li>> DEPT: Department of Computer Science & Engineering</li>
-                    <li>> ACCREDITATION: NAAC 'A' Grade & NBA Accredited</li>
-                    <li>> TRAINING: Specialized workshops in Cyber Security and IoT</li>
-                    <li>> CAMPUS_LOC: #207, Kambipura, Mysore Road, Bengaluru-560074</li>
-                    <li>> ENGAGEMENT: Active Participant in College Symposiums (Nirvana/Dynamate)</li>
+    <div class="layout-grid">
+        <!-- LEFT PANEL (Sticky Header) -->
+        <left-panel>
+            <div class="identity">
+                <h1>Mohith Sindhia</h1>
+                <h2>CSE Student & Developer</h2>
+                <p>Building secure software architectures, machine learning utilities, and responsive full-stack applications at ACS College of Engineering, Bengaluru.</p>
+                
+                <!-- Scrollspy Navigation -->
+                <ul class="nav-menu">
+                    <li class="nav-item active" id="nav-about"><a href="#about"><span class="nav-indicator"></span> About</a></li>
+                    <li class="nav-item" id="nav-experience"><a href="#experience"><span class="nav-indicator"></span> Experience</a></li>
+                    <li class="nav-item" id="nav-skills"><a href="#skills"><span class="nav-indicator"></span> Skills</a></li>
+                    <li class="nav-item" id="nav-projects"><a href="#projects"><span class="nav-indicator"></span> Projects</a></li>
+                    <li class="nav-item" id="nav-contact"><a href="#contact"><span class="nav-indicator"></span> Contact</a></li>
                 </ul>
             </div>
-        </section>
 
-        <!-- PROJECTS -->
-        <section class="cyber-section">
-            <h2 class="section-title">04. Execution_Files</h2>
-            <div class="grid">
-                <div class="cyber-card">
-                    <h3>Project_01: Neural_Attendance</h3>
-                    <p>Automated facial recognition login for ACSCE campus protocols using OpenCV and Python.</p>
-                    <span class="skill-tag">AI/ML</span>
-                </div>
-                <div class="cyber-card">
-                    <h3>Project_02: Crypto_Vault</h3>
-                    <p>Secure backend data management system with AES-256 encryption layers for sensitive credentials.</p>
-                    <span class="skill-tag">Cyber_Security</span>
-                </div>
-                <div class="cyber-card">
-                    <h3>Project_03: Campus_Navigator</h3>
-                    <p>Full-stack web application providing real-time data on campus events and resource availability.</p>
-                    <span class="skill-tag">FullStack</span>
-                </div>
+            <div class="socials">
+                <a href="https://github.com/mohithsindhia" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://linkedin.com/in/mohithsindhia" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                <a href="#" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
             </div>
-        </section>
+        </left-panel>
 
-        <!-- CONTACT TERMINAL -->
-        <section class="cyber-section">
-            <h2 class="section-title">05. Comm_Channel</h2>
-            <div class="terminal">
-                <div>[SYSTEM] Initiating encrypted handshake...</div>
-                <div>[SYSTEM] Target: Mohith Sindhia (ACSCE_CSE)</div>
-                <div style="margin: 15px 0; color: var(--neon-yellow);">
-                    > EMAIL: <a href="mailto:mohith.sindhia@acsce.edu.in" style="color: var(--neon-cyan);">mohith.sindhia@acsce.edu.in</a><br>
-                    > LINKEDIN: <span style="color: var(--neon-cyan);">linkedin.com/in/mohithsindhia</span><br>
-                    > GITHUB: <span style="color: var(--neon-cyan);">github.com/mohithsindhia</span><br>
-                    > ADDRESS: #207, Kambipura, Mysore Road, Bengaluru-74
+        <!-- RIGHT PANEL (Scrollable Content) -->
+        <right-panel>
+            <!-- ABOUT SECTION -->
+            <section id="about">
+                <h3 class="section-title">01 / About</h3>
+                <div class="about-text">
+                    <p>I am an undergraduate Computer Science & Engineering student at <strong>ACS College of Engineering (ACSCE)</strong>, Bengaluru. I specialize in developing robust backend programs, integrating clean database schemas, and applying computational architectures to solve real-world problems.</p>
+                    <p>My academic path is centered on combining software engineering standards with technical optimization—whether that involves deploying computer vision solutions to optimize campus operations or implementing local cryptography controls to secure authorization logs.</p>
+                    <p>I am highly motivated to bridge theoretical computer science models with scalable production environments. Currently, I am actively seeking engineering internships, backend contracts, and open-source project collaborations.</p>
                 </div>
-                <div><span style="color: var(--neon-magenta); font-weight: bold;">root@mohith_sindhia:~#</span> <span style="animation: blink 1s infinite;">_</span></div>
-            </div>
-        </section>
+            </section>
 
+            <!-- ACADEMIC EXPERIENCE TIMELINE -->
+            <section id="experience">
+                <h3 class="section-title">02 / Experience</h3>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-date">Core Curriculum</div>
+                        <h4 class="timeline-title">B.E. in Computer Science & Engineering</h4>
+                        <p class="timeline-desc">Studying core topics including Data Structures & Algorithms, Database Management (DBMS), Operating Systems, Software Engineering, and Computer Networks at ACSCE, VTU Belagavi.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">Practical Seminars</div>
+                        <h4 class="timeline-title">Specialized Tech Workshops</h4>
+                        <p class="timeline-desc">Completed hands-on practical sessions covering cryptography fundamentals, network defense audits, cyber security configurations, and IoT hardware sensor integrations.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">Institutional Support</div>
+                        <h4 class="timeline-title">Technical Symposium Coordinator</h4>
+                        <p class="timeline-desc">Co-directed technological resources, logistics, and digital asset tracking pipelines during major institutional symposiums, including Nirvana and Dynamate.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SKILLS / TECHNICAL PROFILE -->
+            <section id="skills">
+                <h3 class="section-title">03 / Skills</h3>
+                <div class="skills-grid">
+                    <div class="skills-group">
+                        <div class="skills-category">Languages</div>
+                        <div class="skills-list">
+                            <span class="skill-tag">Python</span>
+                            <span class="skill-tag">Java</span>
+                            <span class="skill-tag">C++</span>
+                            <span class="skill-tag">JavaScript</span>
+                        </div>
+                    </div>
+                    <div class="skills-group">
+                        <div class="skills-category">Databases</div>
+                        <div class="skills-list">
+                            <span class="skill-tag">MySQL</span>
+                            <span class="skill-tag">MongoDB</span>
+                            <span class="skill-tag">Firebase</span>
+                        </div>
+                    </div>
+                    <div class="skills-group">
+                        <div class="skills-category">Web & Tools</div>
+                        <div class="skills-list">
+                            <span class="skill-tag">React.js</span>
+                            <span class="skill-tag">Node.js</span>
+                            <span class="skill-tag">TailwindCSS</span>
+                            <span class="skill-tag">HTML5 / CSS3</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PROJECTS -->
+            <section id="projects">
+                <h3 class="section-title">04 / Projects</h3>
+                <div class="projects-list">
+                    <!-- Project 1 -->
+                    <div class="project-row">
+                        <div class="project-header-row">
+                            <h4 class="project-title">Neural Attendance</h4>
+                            <span class="project-category">Computer Vision / AI</span>
+                        </div>
+                        <p class="project-desc">Designed a localized facial check-in system for college venues. Utilized OpenCV to execute real-time image detection and facial matching, completely replacing paper attendance logs and reducing check-in delays by 75%.</p>
+                        <div class="project-tech">
+                            <span class="project-tech-tag">Python</span>
+                            <span class="project-tech-tag">OpenCV</span>
+                            <span class="project-tech-tag">Haar Cascades</span>
+                            <span class="project-tech-tag">SQLite</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Project 2 -->
+                    <div class="project-row">
+                        <div class="project-header-row">
+                            <h4 class="project-title">Crypto Vault</h4>
+                            <span class="project-category">Cryptography</span>
+                        </div>
+                        <p class="project-desc">Created a local credential manager focusing on offline confidentiality. Implemented multi-layered AES-256 block ciphers to securely store and retrieve encrypted user secrets and authorization keys without cloud connectivity.</p>
+                        <div class="project-tech">
+                            <span class="project-tech-tag">Java</span>
+                            <span class="project-tech-tag">Cryptography</span>
+                            <span class="project-tech-tag">AES-256</span>
+                            <span class="project-tech-tag">JavaFX</span>
+                        </div>
+                    </div>
+
+                    <!-- Project 3 -->
+                    <div class="project-row">
+                        <div class="project-header-row">
+                            <h4 class="project-title">Campus Navigator</h4>
+                            <span class="project-category">Full-Stack Web</span>
+                        </div>
+                        <p class="project-desc">Developed an event coordination dashboard mapping symposium agendas and schedules. Designed logical database structures matching live tracks and room availability for visitors and event organizers.</p>
+                        <div class="project-tech">
+                            <span class="project-tech-tag">React.js</span>
+                            <span class="project-tech-tag">Node.js</span>
+                            <span class="project-tech-tag">MongoDB</span>
+                            <span class="project-tech-tag">TailwindCSS</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CONTACT -->
+            <section id="contact">
+                <h3 class="section-title">05 / Contact</h3>
+                <div class="contact-content">
+                    <p class="contact-text">I am currently seeking software engineering internships and open-source collaborations. If you have any inquiries or would like to work together, please feel free to reach out.</p>
+                    <a href="mailto:mohith.sindhia@acsce.edu.in" class="contact-cta-link">Get in touch <span>→</span></a>
+                    
+                    <ul class="contact-methods">
+                        <li>Email: <a href="mailto:mohith.sindhia@acsce.edu.in">mohith.sindhia@acsce.edu.in</a></li>
+                        <li>LinkedIn: <a href="https://linkedin.com/in/mohithsindhia" target="_blank" rel="noopener">linkedin.com/in/mohithsindhia</a></li>
+                        <li>GitHub: <a href="https://github.com/mohithsindhia" target="_blank" rel="noopener">github.com/mohithsindhia</a></li>
+                    </ul>
+                </div>
+            </section>
+        </right-panel>
     </div>
 
-    <footer>
-        <div class="socials">
-            <a href="#"><i class="fab fa-github"></i></a>
-            <a href="#"><i class="fab fa-linkedin"></i></a>
-            <a href="#"><i class="fab fa-instagram"></i></a>
-        </div>
-        <p style="margin-top: 25px; letter-spacing: 2px;">DESIGNED BY M. SINDHIA | ACSCE_001 | 2024</p>
-    </footer>
+    <!-- ScrollSpy JS Logic to Highlight Left Nav menu items dynamically -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const navItems = {
+                'about': document.getElementById('nav-about'),
+                'experience': document.getElementById('nav-experience'),
+                'skills': document.getElementById('nav-skills'),
+                'projects': document.getElementById('nav-projects'),
+                'contact': document.getElementById('nav-contact')
+            };
 
-    <style>
-        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
-    </style>
+            function onScroll() {
+                const scrollY = window.pageYOffset;
 
+                sections.forEach(current => {
+                    const sectionHeight = current.offsetHeight;
+                    const sectionTop = current.offsetTop - 150;
+                    const sectionId = current.getAttribute('id');
+
+                    if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+                        // Deactivate all
+                        Object.values(navItems).forEach(item => {
+                            if (item) item.classList.remove('active');
+                        });
+                        // Activate current
+                        if (navItems[sectionId]) {
+                            navItems[sectionId].classList.add('active');
+                        }
+                    }
+                });
+            }
+
+            window.addEventListener('scroll', onScroll);
+            onScroll(); // Run once on load
+        });
+    </script>
 </body>
 </html>
