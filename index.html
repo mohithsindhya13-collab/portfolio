@@ -13,12 +13,14 @@
     
     <style>
         :root {
-            --bg-dark: #090b0f;
-            --text-main: #f3f4f6;
-            --text-muted: #8e95a2;
-            --accent: #6366f1;
-            --accent-glow: rgba(99, 102, 241, 0.15);
-            --border-color: rgba(255, 255, 255, 0.07);
+            --bg-dark: #0b0c0e;
+            --bg-card: rgba(20, 22, 26, 0.4);
+            --text-main: #f5f2eb;
+            --text-muted: #949088;
+            --accent: #d9c2a3;
+            --accent-glow: rgba(217, 194, 163, 0.08);
+            --border-color: rgba(217, 194, 163, 0.07);
+            --border-hover: rgba(217, 194, 163, 0.25);
             --font-sans: 'Plus Jakarta Sans', sans-serif;
             --font-mono: 'JetBrains Mono', monospace;
         }
@@ -42,12 +44,12 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        /* Subtle Ambient Blurs */
+        /* Subtle Ambient Blurs (Warm Sand) */
         .ambient-glow {
             position: fixed;
             width: 800px;
             height: 800px;
-            background: radial-gradient(circle, rgba(99, 102, 241, 0.04) 0%, rgba(139, 92, 246, 0.02) 50%, transparent 100%);
+            background: radial-gradient(circle, rgba(217, 194, 163, 0.03) 0%, rgba(217, 194, 163, 0.01) 50%, transparent 100%);
             top: -200px;
             left: -200px;
             z-index: -1;
@@ -82,7 +84,7 @@
             letter-spacing: -0.04em;
             line-height: 1.1;
             margin-bottom: 12px;
-            background: linear-gradient(135deg, #ffffff 30%, #c7d2fe 100%);
+            background: linear-gradient(135deg, #ffffff 40%, #e5ded4 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -164,7 +166,7 @@
         }
 
         .section-header {
-            display: none; /* Screen-reader / structural header, hidden since layout is clean */
+            display: none; /* Screen-reader / structural header */
         }
 
         .section-title {
@@ -182,7 +184,7 @@
         .section-title::after {
             content: "";
             height: 1px;
-            background-color: rgba(99, 102, 241, 0.2);
+            background-color: rgba(217, 194, 163, 0.15);
             flex-grow: 1;
         }
 
@@ -205,7 +207,7 @@
         .timeline {
             position: relative;
             padding-left: 24px;
-            border-left: 1px solid rgba(255, 255, 255, 0.08);
+            border-left: 1px solid rgba(217, 194, 163, 0.12);
         }
 
         .timeline-item {
@@ -227,7 +229,7 @@
             border-radius: 50%;
             background-color: var(--accent);
             border: 2px solid var(--bg-dark);
-            box-shadow: 0 0 8px var(--accent);
+            box-shadow: 0 0 8px var(--accent-glow);
         }
 
         .timeline-date {
@@ -279,7 +281,7 @@
         .skill-tag {
             font-size: 0.85rem;
             color: var(--text-muted);
-            background: rgba(255, 255, 255, 0.02);
+            background: rgba(217, 194, 163, 0.02);
             border: 1px solid var(--border-color);
             padding: 4px 12px;
             border-radius: 6px;
@@ -289,7 +291,7 @@
         .skill-tag:hover {
             color: var(--accent);
             border-color: var(--accent);
-            background: rgba(99, 102, 241, 0.03);
+            background: rgba(217, 194, 163, 0.04);
         }
 
         /* Editorial Projects List */
@@ -307,7 +309,7 @@
         }
 
         .project-row:hover {
-            background: rgba(255, 255, 255, 0.015);
+            background: rgba(217, 194, 163, 0.02);
             border-color: var(--border-color);
             transform: translateY(-2px);
         }
@@ -355,7 +357,7 @@
         .project-tech-tag::after {
             content: "·";
             margin-left: 8px;
-            color: rgba(255,255,255,0.15);
+            color: rgba(217, 194, 163, 0.2);
         }
 
         .project-tech-tag:last-child::after {
@@ -417,7 +419,7 @@
         .contact-methods a {
             color: var(--text-main);
             text-decoration: none;
-            border-bottom: 1px dashed rgba(255, 255, 255, 0.2);
+            border-bottom: 1px dashed rgba(217, 194, 163, 0.2);
             transition: all 0.3s ease;
         }
 
